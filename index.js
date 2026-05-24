@@ -27,10 +27,11 @@ app.get("/api/:date?", function (req, res) {
     date = new Date();
   } else if (dateString.match(/^\d+$/)) {
     date = new Date(parseInt(dateString));
-  } else if (date.toString() === "Invalid Date") {
-    return res.json({ error: "Invalid Date" });
   } else {
     date = new Date(dateString);
+  }
+  if (date.toString() === "Invalid Date") {
+    return res.json({ error: "Invalid Date" });
   }
 
   res.json({ unix: date.getTime(), utc: date.toUTCString() });
